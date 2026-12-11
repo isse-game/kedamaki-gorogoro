@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#92d9ef"><meta name="description" content="転がって、巻き込んで、どんどん大きく。ケダマキマキの2Dミニゲーム。タップかスペースでジャンプ！">
+<title>ケダマキマキ ごろごろ大行進</title><link rel="icon" href="assets/front.webp"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="ケダマキマキの坂道ジャンプゲーム"></canvas>
+<header id="hud">
+ <div class="brand"><img src="assets/front.webp" alt=""><span>ケダマキマキ<small>ごろごろ大行進</small></span></div>
+ <div class="growth"><div><span id="stageLabel">草原さんぽ</span><b id="stageNumber">STAGE 1 / 4</b></div><div class="track"><i id="progress"></i></div><small class="stageNote"><span id="nextLabel">12匹で視野が広がる！</span><b id="speedLabel">速度 1倍</b></small></div>
+ <div id="timerBox" class="timerBox"><span>残り時間</span><div><b id="remaining" role="timer" aria-live="off">1:20</b></div></div>
+ <div class="countBox"><span>いまの仲間</span><div><b id="count">1</b><em>匹</em></div></div>
+ <div class="tools"><button id="sound" title="BGM・効果音を切り替える" aria-label="サウンドオン" aria-pressed="true">♪</button><button id="pause" title="一時停止" aria-label="一時停止">Ⅱ</button></div>
+</header>
+<div id="banner" role="status" aria-live="polite"></div>
+<div id="hint" class="hint">タップ / SPACE でジャンプ <span>長押し不要</span></div>
+<button id="jump" aria-label="ジャンプ"><span>⌃</span>ジャンプ</button>
+<div id="overlay" class="overlay">
+ <section id="startCard" class="startCard">
+  <div class="eyebrow">ころころ、ぽよぽよ、どこまでも。</div>
+  <h1>ケダマキマキ<small>ごろごろ<span>大行進</span></small></h1>
+  <p>80秒で仲間を巻き込んで、でっかくなろう。</p>
+  <div class="rules"><span>タップでジャンプ</span><span>ステージが上がるとスピードアップ！</span><span>ぶつかると仲間が減る！</span><span>穴に落ちたらおしまい</span></div>
+  <button id="start" class="primary" disabled>準備中…</button>
+  <div class="best">これまでの最高 <b id="bestStart">0</b> 匹</div>
+  <button id="musicStart" class="musicStart" hidden>♪ タイトルBGMを再生</button>
+ </section>
+ <section id="endCard" class="endCard" hidden>
+  <div class="eyebrow" id="endEyebrow">おつかれさま！</div><h2 id="endTitle">ころりん、おしまい。</h2><p id="reason"></p>
+  <div class="result"><span>今回いちばん集まった仲間</span><div><b id="resultCount">1</b> 匹</div></div>
+  <p id="resultDetail"></p><button id="retry" class="primary">もう一度ころがる</button><button id="back" class="textButton">タイトルへ</button>
+ </section>
+ <section id="pauseCard" class="pauseCard" hidden><div class="eyebrow">ちょっとひと休み</div><h2>一時停止中</h2><button id="resume" class="primary">つづける</button><button id="restart" class="textButton">最初から</button></section>
+</div>
+<div id="loadError" hidden>素材を読み込めませんでした。ZIP内のassetsフォルダも一緒に配置して、ページを再読み込みしてください。</div>
+
+<video id="chargeVideo" class="effectVideo" src="assets/charge.mp4" preload="auto" playsinline aria-hidden="true"></video>
+<video id="shotVideo" class="effectVideo" src="assets/shot.mp4" preload="auto" playsinline aria-hidden="true"></video>
+<audio id="titleMusic" src="assets/title-bgm.mp3" preload="auto" loop></audio>
+<audio id="playMusic" src="assets/play-bgm.mp3" preload="auto" loop></audio>
+<audio id="battleMusic" src="assets/battle-bgm.mp3" preload="auto" loop></audio>
+<audio id="explosionSound" src="assets/explosion.mp3" preload="auto"></audio>
+<audio id="clearSound" src="assets/clear.mp3" preload="auto"></audio>
+<audio id="gameoverSound" src="assets/gameover.mp3" preload="auto"></audio>
+<div id="cinematicStatus" class="srOnly" role="status" aria-live="polite"></div>
+<button id="cinematicPause" class="cinematicPause">一時停止</button>
+<button id="skipEnding" class="skipEnding" hidden>演出をスキップ</button>
+<div id="mediaGate" class="mediaGate" hidden><p>続けると演出動画が再生されます。</p><button id="mediaContinue" class="primary">演出を再生</button></div>
+<section id="endingResults" class="endingResults" hidden aria-label="ゲーム結果">
+ <div class="finalInfo"><p id="finalEyebrow"></p><h2 id="finalHeadline"></h2><div class="finalScoreLine"><b id="finalScore"></b><span id="finalUnits">匹</span></div><p id="finalDetail"></p><p id="finalRecord"></p></div>
+ <div class="finalButtons"><button id="finalRetry" class="primary">もう一度ころがる</button><button id="finalBack" class="finalBack">タイトルへ</button></div>
+</section>
+<div id="whiteFlash" class="whiteFlash" hidden aria-hidden="true"></div>
+<script src="game.js" defer></script>
+</body></html>
